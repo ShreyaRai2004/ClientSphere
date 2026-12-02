@@ -1,99 +1,109 @@
-# ClientSphere — Client & Project Operations Platform
+# ClientSphere
+### Client & Project Operations Management Platform
 
-A full-stack project operations dashboard built with React, JavaScript, Node.js, Express and MySQL.
+ClientSphere is a full-stack web application designed to simplify client and project management for teams. It provides a centralized workspace to organize client information, manage projects, coordinate tasks, and track project activities.
+
+The platform focuses on improving team coordination, maintaining project visibility, and creating a structured workflow for managing client-related operations.
+
+## Overview
+
+Managing multiple clients and projects can become difficult when information, tasks, and updates are spread across different platforms. ClientSphere addresses this by bringing essential project operations into one centralized application.
+
+It is designed around role-based workflows where administrators manage clients and projects, managers coordinate tasks, and employees handle assigned work and deliverables.
 
 ## Features
-- JWT login with role-aware navigation (Admin, Manager, Employee)
-- Dashboard metrics and recent activity
-- Client CRUD (create, read, update, delete)
-- Project CRUD with client relationship and status/priority
-- Task CRUD with project and assignee relationships
-- Submission and review workflow (approve / request changes)
-- Activity log
-- MySQL schema with foreign keys, indexes and demo seed data
 
-## Stack
-- Frontend: React 18, Vite, React Router, Recharts, plain CSS
-- Backend: Node.js, Express, mysql2, bcryptjs, jsonwebtoken
-- Database: MySQL 8+
+- **Client Management** – Maintain and organize client information in one place.
+- **Project Management** – Create and manage projects associated with clients.
+- **Task Assignment** – Organize project work by assigning tasks to team members.
+- **Progress Tracking** – Monitor task and project progress through status updates.
+- **Deliverable Management** – Structure the submission and review of project deliverables.
+- **Review & Feedback** – Support a review process with approval and revision feedback.
+- **Dashboard** – Provide a centralized overview of project activities and progress.
+- **Role-Based Access** – Structure application access around Admin, Manager, and Employee responsibilities.
 
-## Requirements
-Install:
-1. Node.js LTS (includes npm)
-2. MySQL Community Server 8+
-3. MySQL Workbench (recommended GUI)
-4. VS Code (recommended editor)
+## Technology Stack
 
-## 1. Create the database
-Open MySQL Workbench, connect to your local MySQL server, open `database/schema.sql`, and execute the complete script.
-It creates the `clientsphere` database, tables, and realistic demo records.
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Authentication | JSON Web Tokens (JWT), bcrypt |
+| Version Control | Git, GitHub |
 
-The demo account is created by the backend seed script on first start:
-- Email: `admin@clientsphere.local`
-- Password: `Admin@123`
+## Application Architecture
 
-Change this password before using the app beyond a local demo.
+ClientSphere follows a client-server architecture.
 
-## 2. Configure the backend
-Open a terminal in `ClientSphere/backend`:
+```text
+       React Frontend
+             |
+             | HTTP Requests
+             |
+       Express REST API
+             |
+             | Database Queries
+             |
+          MySQL
+```
+
+- **Frontend:** Provides the user interface and handles user interactions.
+- **Backend:** Handles application logic and API requests.
+- **Database:** Uses a relational database structure to organize application data.
+- **Authentication:** Uses JWT-based authentication and password hashing as part of the application design.
+
+## Database Design
+
+MySQL is used as the relational database to organize application data. The database is designed around the platform's core entities, including:
+
+- Users
+- Clients
+- Projects
+- Tasks
+- Deliverables
+- Reviews
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- MySQL
+- Git
+
+### Installation
+
+Clone the repository:
 
 ```bash
+git clone https://github.com/ShreyaRai2004/ClientSphere.git
+cd ClientSphere
+```
+
+Install frontend dependencies:
+
+```bash
+cd frontend
 npm install
-```
-
-Copy `.env.example` to `.env`, then update the MySQL password and other settings:
-
-```env
-PORT=5000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=YOUR_MYSQL_PASSWORD
-DB_NAME=clientsphere
-JWT_SECRET=replace-this-with-a-long-random-secret
-CLIENT_URL=http://localhost:5173
-```
-
-Start the API:
-
-```bash
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`.
-Health check: `http://localhost:5000/api/health`
-
-## 3. Start the frontend
-Open a second terminal in `ClientSphere/frontend`:
+Install backend dependencies in a separate terminal:
 
 ```bash
+cd backend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
+## Project Objective
 
-Login with the demo account above.
+ClientSphere was developed to explore full-stack web application development using JavaScript and a relational database. It brings together frontend development, backend API design, database concepts, and structured project workflows in a single application.
 
-## 4. Useful commands
-Backend:
-- `npm run dev` — start with automatic reload
-- `npm start` — start normally
-- `npm run seed` — create/reset the demo admin account
+## Author
 
-Frontend:
-- `npm run dev` — start development server
-- `npm run build` — production build
+**Shreya S Rai**
 
-## Database relationships
-- One client has many projects.
-- One project has many tasks.
-- One user can be assigned many tasks.
-- One task can have many submissions.
-- One submission can have many reviews.
-- Activity records can reference a user and a project.
-
-## Notes
-- Uploaded deliverables are represented by a URL or text description in this MVP; the workflow is implemented without requiring paid file storage.
-- This is a portfolio/demo system. Use synthetic data only.
-- Keep `.env` private. Never commit real database passwords or JWT secrets.
+[GitHub](https://github.com/ShreyaRai2004)
